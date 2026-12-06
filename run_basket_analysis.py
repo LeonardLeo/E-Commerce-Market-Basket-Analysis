@@ -35,7 +35,7 @@ def run(source, output, require_original=True):
             "baskets": len(group), "products": len(singles),
             "mean_distinct_products": sum(map(len, group)) / len(group),
             "rules": len(rules), "min_support": threshold,
-            "most_common_products": singles.most_common(10),
+            "most_common_products": sorted(singles.items(), key=lambda item: (-item[1], item[0]))[:10],
             "top_rules": rules[:5],
         }
         write_rules(output / f"rules_{period}.csv", rules, columns)
