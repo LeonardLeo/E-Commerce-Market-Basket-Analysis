@@ -82,7 +82,7 @@ This is a useful negative finding. A common combination of products can occur ma
 The current pipeline uses only the Python standard library. Python 3.12 was used for the verified run. From the repository root:
 
 ```bash
-python -m unittest -v test_basket_analysis
+python -m unittest -v test_basket_analysis test_original_data
 python run_basket_analysis.py
 ```
 
@@ -112,6 +112,7 @@ The repository's automated [verification workflow](.github/workflows/basket-anal
 | `association_analysis.py` | Product-pair counting, rule generation and holdout evaluation. |
 | `run_basket_analysis.py` | Command-line entry point and report export. |
 | `test_basket_analysis.py` | Regression tests for date grouping, duplicate handling, rule calculations and output generation. |
+| `test_original_data.py` | Independent inverted-index check of the full-data rules and holdout counts. |
 | `docs/` | Chart and verification notes. |
 | `DataPreprocessing.py`, `AssociationRule.py` and original analysis scripts | Historical implementation retained for reference; not required by the current pipeline. |
 
