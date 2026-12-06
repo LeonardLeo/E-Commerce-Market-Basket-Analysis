@@ -21,4 +21,4 @@ The original 2015 preprocessing loop read the 2014 dictionary. The new grouping 
 | 2014 rules observed again in 2015 | 18 |
 | Holdout rules with lift above one | 0 |
 
-The first run verified the numerical pipeline. Subsequent documentation and deterministic sorting changes require a fresh passing run before merging. No independent statistical inference or external retail evaluation has been performed.
+The [later full-data verification run](https://github.com/LeonardLeo/Market-Basket-Analysis---E-Commerce-Store--Deep-Analysis-/actions/runs/47719301798) passed all seven tests, including an independent inverted-index reference calculation for every rule and a check of held-out joint counts, and reran the complete Python pipeline. The source file remained unchanged. No independent statistical inference or external retail evaluation has been performed.
