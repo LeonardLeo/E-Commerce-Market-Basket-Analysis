@@ -10,6 +10,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch()
     for name,w,h in [("desktop",1366,900),("mobile",390,844)]:
         page = browser.new_page(viewport={"width":w,"height":h})
+        size = 4 if name == "mobile" else 10
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.route("http**/*",lambda route:route.abort())
@@ -19,23 +20,31 @@ with sync_playwright() as p:
         for year in ("2014","2015","combined"):
             page.locator(f'[data-period="{year}"]').click()
             expected = data["periods"][year]["rules"]
-            assert page.locator("#rules tr").count() == len(expected)
+            assert page.locator("#rules tr").count() == min(size, len(expected))
+        page.locator("#next").click()
+        assert page.locator("#page-range").inner_text().startswith(str(size + 1) + "–")
+        page.locator("#prev").click()
+        assert page.locator("#page-range").inner_text().startswith("1–")
         page.locator("#search").fill("milk")
         expected = [r for r in expected if "milk" in r["antecedent"].lower() or "milk" in r["consequent"].lower()]
-        assert page.locator("#rules tr").count() == len(expected)
+        assert page.locator("#rules tr").count() == min(size, len(expected))
         page.locator("#search").fill("zzzz-no-product")
         assert page.get_by_text("No rules match these filters.").is_visible()
         page.locator("#search").fill("")
         page.locator('[data-period="2015"]').click()
         page.locator("#min-lift").select_option("1")
         expected = [r for r in data["periods"]["2015"]["rules"] if r["lift"] >= 1]
-        assert page.locator("#rules tr").count() == len(expected)
+        assert page.locator("#rules tr").count() == min(size, len(expected))
         page.locator("#sort").select_option("joint_count")
         values = [int(x.replace(",","")) for x in page.locator("#rules tr td:nth-child(3)").all_text_contents()]
-        assert values == sorted(values,reverse=True)
+        assert values == sorted((r["joint_count"] for r in expected), reverse=True)[:size]
         page.locator("#min-lift").select_option("0")
         page.locator("#sort").select_option("lift")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+        assert page.locator(".table-wrap").evaluate("(el) => el.scrollWidth <= el.clientWidth+1")
+        if name == "mobile":
+            assert page.locator("#rules td[data-label=Lift]").first.is_visible()
+            assert page.locator("#rules td[data-label=Confidence]").first.is_visible()
         assert not errors, errors
         shot = page.screenshot(full_page=True,type="jpeg",quality=85)
         (root/f"report_{name}.jpg").write_bytes(shot)
