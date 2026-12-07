@@ -67,4 +67,4 @@ Open `results/report.html` in a browser. No server is required.
 | `report_metrics.json` | Aggregate rule and bootstrap results |
 | `report.html` | Interactive comparison and rule ledger |
 
-The original analysis scripts and exported tables are also included. The current pipeline checks the input file fingerprint and compares its rule calculations with an independent inverted-index implementation. See the [verification details](docs/verification.md) and [automated workflow](.github/workflows/basket-analysis.yml).
+The repository also contains the analysis scripts and exported tables. The Python pipeline checks the input file fingerprint and compares its rule calculations with an independent inverted-index implementation. See the [verification details](docs/verification.md) and [automated workflow](.github/workflows/basket-analysis.yml).
