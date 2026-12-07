@@ -1,6 +1,6 @@
 # GitHub About settings
 
-- Repository name: Market-Basket-Analysis-Using-Association-Rules
+- Repository name: E-Commerce-Market-Basket-Analysis
 - Description: Grocery basket analysis in Python using product-pair association rules, yearly comparisons and chronological holdout evaluation.
 - Website: leave blank (no verified project site).
 - Topics: market-basket-analysis, association-rules, retail-analytics, python, data-analysis, reproducible-research, customer-behaviour
