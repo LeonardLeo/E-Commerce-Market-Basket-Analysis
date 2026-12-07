@@ -17,9 +17,9 @@ Whole milk appeared in 2,363 baskets across the two years, followed by other veg
 
 Curd and sausage appeared together in 39 baskets in 2015. Among baskets containing curd, 14.5% also contained sausage. That is about 1.40 times the overall purchase frequency of sausage. The joint count is small, so I would treat this as a combination to investigate rather than a recommendation to run a promotion.
 
-## Did the 2014 rules hold up?
+## Comparing the same pairs across years
 
-All 18 directional rules found in 2014 occurred again in 2015. None had a lift above 1 in the later year. The most highly ranked 2014 rule also had a lift below 1 in its own discovery period.
+The 18 directional rules from 2014 represent nine distinct product pairs. All nine occurred again in 2015, but none had a lift above 1 in either year. These were relatively common combinations, not positive associations. The distinction matters when deciding which products might be worth promoting together.
 
 I built an offline report to compare these pairs across both years. It shows each unordered pair once in the chronological comparison and retains both directions in the rule ledger. You can search by product, change the year, filter by minimum lift and sort the results by joint count, confidence or lift.
 
