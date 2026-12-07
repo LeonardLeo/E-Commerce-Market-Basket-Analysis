@@ -17,6 +17,10 @@ with sync_playwright() as p:
         page.goto((root/"report.html").as_uri())
         assert page.locator("#comparison circle").count() == len(data["comparisons"])
         assert page.locator("#headline").inner_text() == f'0 / {len(data["comparisons"])}'
+        assert page.locator("#headline-text").inner_text() == f'Pairs with lift above 1 in 2015 (0 of {len(data["comparisons"])} in 2014).'
+        assert "2014 lift" in page.locator("#comparison desc").text_content()
+        page.get_by_role("link", name="Browse product rules").click()
+        assert page.evaluate("location.hash") == "#ledger"
         for year in ("2014","2015","combined"):
             page.locator(f'[data-period="{year}"]').click()
             expected = data["periods"][year]["rules"]
