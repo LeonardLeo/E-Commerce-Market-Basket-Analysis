@@ -22,3 +22,7 @@ The original 2015 preprocessing loop read the 2014 dictionary. The new grouping 
 | Holdout rules with lift above one | 0 |
 
 The [later full-data verification run](https://github.com/LeonardLeo/Market-Basket-Analysis---E-Commerce-Store--Deep-Analysis-/actions/runs/47719301798) passed all seven tests, including an independent inverted-index reference calculation for every rule and a check of held-out joint counts, and reran the complete Python pipeline. The source file remained unchanged. No independent statistical inference or external retail evaluation has been performed.
+
+## Offline report
+
+The [report validation run](https://github.com/LeonardLeo/E-Commerce-Market-Basket-Analysis/actions/runs/47906732056) passed ten Python tests, the original-data pipeline and Chromium checks at 1366 × 900 and 390 × 844. Browser checks cover period selection, filtering, sorting, pagination, the empty state, chart description, navigation and horizontal overflow. The desktop and mobile screenshots in the README were captured in this run from the original dataset.

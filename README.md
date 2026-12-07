@@ -25,6 +25,12 @@ I built an offline report to compare these pairs across both years. It shows eac
 
 The report also estimates 95% marginal intervals for the 2015 lift using 500 bootstrap samples of customers. Each resampled customer contributes all their recorded daily baskets. These intervals describe uncertainty in the later period, conditional on the pairs found in 2014. They are not confidence intervals for the difference between years.
 
+### Report preview
+
+![Desktop report showing the comparison and product-pair ledger](docs/report-desktop.jpg)
+
+[View the mobile report](docs/report-mobile.jpg)
+
 ## Data and calculations
 
 The [source CSV](Market%20Basket%20Analysis%20-%20Groceries_dataset.csv) contains 38,765 item records from 3,898 members. After removing repeated member-date-product entries, there are 38,006 distinct item occurrences in 14,963 baskets.
