@@ -2,9 +2,20 @@
 
 I used grocery purchase records from 2014 and 2015 to find out which products customers tend to buy together. I was particularly interested in whether the combinations found in 2014 would still be useful a year later.
 
-## Results
+## The interactive report
 
-![Basket sizes and counts by year](docs/basket-comparison.svg)
+![Current report showing the year-to-year comparison and searchable rule ledger](docs/report-desktop.jpg)
+
+<details>
+<summary>Mobile report preview</summary>
+
+<img src="docs/report-mobile.jpg" alt="Mobile layout of the product-pair report" width="300">
+
+</details>
+
+The report opens directly in a browser without a server. It compares the 2014 and 2015 results, then lets you explore directional rules by product, period, lift, confidence and joint count.
+
+## Results
 
 | | 2014 | 2015 |
 | --- | ---: | ---: |
@@ -24,12 +35,6 @@ The 18 directional rules from 2014 represent nine distinct product pairs. All ni
 I built an offline report to compare these pairs across both years. It shows each unordered pair once in the chronological comparison and retains both directions in the rule ledger. You can search by product, change the year, filter by minimum lift and sort the results by joint count, confidence or lift.
 
 The report also estimates 95% marginal intervals for the 2015 lift using 500 bootstrap samples of customers. Each resampled customer contributes all their recorded daily baskets. These intervals describe uncertainty in the later period, conditional on the pairs found in 2014. They are not confidence intervals for the difference between years.
-
-### Report preview
-
-![Desktop report showing the comparison and product-pair ledger](docs/report-desktop.jpg)
-
-[View the mobile report](docs/report-mobile.jpg)
 
 ## Data and calculations
 
