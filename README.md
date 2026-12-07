@@ -6,7 +6,12 @@ I used grocery purchase records from 2014 and 2015 to find out which products cu
 
 ![Current report showing the year-to-year comparison and searchable rule ledger](docs/report-desktop.jpg)
 
-[Mobile report](docs/report-mobile.jpg)
+<details>
+<summary>Mobile report preview</summary>
+
+<img src="docs/report-mobile.jpg" alt="Mobile layout of the product-pair report" width="300">
+
+</details>
 
 The report opens directly in a browser without a server. It compares the 2014 and 2015 results, then lets you explore directional rules by product, period, lift, confidence and joint count.
 
@@ -67,4 +72,4 @@ Open `results/report.html` in a browser. No server is required.
 | `report_metrics.json` | Aggregate rule and bootstrap results |
 | `report.html` | Interactive comparison and rule ledger |
 
-The original analysis scripts and exported tables are also included. The current pipeline checks the input file fingerprint and compares its rule calculations with an independent inverted-index implementation. See the [verification details](docs/verification.md) and [automated workflow](.github/workflows/basket-analysis.yml).
+The repository also contains the analysis scripts and exported tables. The Python pipeline checks the input file fingerprint and compares its rule calculations with an independent inverted-index implementation. See the [verification details](docs/verification.md) and [automated workflow](.github/workflows/basket-analysis.yml).
