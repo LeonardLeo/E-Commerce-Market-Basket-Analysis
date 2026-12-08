@@ -2,7 +2,7 @@
 from pathlib import Path
 import base64
 import json
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 root=Path("results").resolve()
 data=json.loads((root/"report_metrics.json").read_text())
 print("SCREENING_SUMMARY "+json.dumps([{k:v for k,v in row.items() if k!="rows"} for row in data["screening"]]),flush=True)
@@ -36,7 +36,7 @@ with sync_playwright() as p:
         page.locator("#matrix-next").click()
         assert not page.locator("#matrix-prev").is_disabled()
         page.locator("#matrix-prev").click()
-        page.locator("#matrix-view details summary").click()
+        page.locator("#matrix-view .compact-details summary").click()
         for view,label in [("matrix-view","Pair matrix"),("basket-view","Basket sizes"),("study-view","Year check"),("ledger","Rule ledger")]:
             page.get_by_role("button",name=label,exact=True).click()
             assert page.locator(".workspace:not([hidden])").count()==1
@@ -47,7 +47,7 @@ with sync_playwright() as p:
                 if device=="mobile":
                     assert not page.locator("#fixed-study .study").is_visible()
                     page.locator("#fixed-study summary").click()
-                assert page.locator("#comparison circle").count()==9
+                expect(page.locator("#comparison circle")).to_have_count(9)
                 assert page.locator("#headline").inner_text()=="0 / 9"
                 assert "0 of 9" in page.locator("#screen-finding").inner_text()
                 page.locator("#screen-lift").select_option("1")
