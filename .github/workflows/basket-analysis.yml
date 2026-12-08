@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Unit and regression tests
-        run: python -m unittest -v test_basket_analysis test_original_data test_basket_report
+        run: python -m unittest -v test_basket_analysis test_original_data test_basket_report test_basket_workbench
       - name: Original-data analysis
         run: python run_basket_analysis.py
       - name: Generate offline report
