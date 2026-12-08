@@ -5,6 +5,8 @@ import json
 from playwright.sync_api import sync_playwright
 root=Path("results").resolve()
 data=json.loads((root/"report_metrics.json").read_text())
+print("SCREENING_SUMMARY "+json.dumps([{k:v for k,v in row.items() if k!="rows"} for row in data["screening"]]),flush=True)
+print("SIZE_SUMMARY "+json.dumps(data["composition"]["sizes"]),flush=True)
 with sync_playwright() as p:
     browser=p.chromium.launch()
     for device,w,h in [("desktop",1366,900),("mobile",390,844)]:
@@ -15,13 +17,22 @@ with sync_playwright() as p:
         page.goto((root/"report.html").as_uri())
         size=4 if device=="mobile" else 10
         assert page.locator("#all-count").inner_text()=="14,963"
+        if device=="mobile":
+            assert not page.locator("#pair-matrix").is_visible()
+            page.locator("#matrix-overview summary").click()
         assert page.locator("#pair-matrix button").count()==90
         page.locator("#pair-matrix button").nth(3).click()
         assert page.locator("#pair-matrix button[aria-pressed=true]").count()==2
         page.locator("#matrix-period").select_option("2014")
         assert page.locator("#pair-detail .pair-year").count()==2
         page.locator("#matrix-period").select_option("combined")
-        page.locator("#matrix-view details summary").click()
+        page.locator("#pair-first").select_option("whole milk")
+        page.locator("#pair-second").select_option("yogurt")
+        assert page.locator("#pair-title").inner_text()=="whole milk + yogurt"
+        if device=="mobile":
+            page.locator("#matrix-overview summary").click()
+            assert page.locator("#pair-second").is_visible()
+        page.locator("#matrix-view .compact-details summary").click()
         page.locator("#matrix-next").click()
         assert not page.locator("#matrix-prev").is_disabled()
         page.locator("#matrix-prev").click()
@@ -33,6 +44,9 @@ with sync_playwright() as p:
                 assert page.locator("#size-chart rect").count()==12
                 assert page.locator("#frequency .freq-row").count()==11
             if view=="study-view":
+                if device=="mobile":
+                    assert not page.locator("#fixed-study .study").is_visible()
+                    page.locator("#fixed-study summary").click()
                 assert page.locator("#comparison circle").count()==9
                 assert page.locator("#headline").inner_text()=="0 / 9"
                 assert "0 of 9" in page.locator("#screen-finding").inner_text()
@@ -42,6 +56,8 @@ with sync_playwright() as p:
                 page.locator("#screen-lift").select_option("0")
                 assert "selected pairs" in page.locator("#screen-finding").inner_text()
                 page.locator("#screen-support").select_option("0.005")
+                if device=="mobile":
+                    page.locator("#fixed-study summary").click()
             if view=="ledger":
                 for year in ("2014","2015","combined"):
                     page.locator(f'[data-period="{year}"]').click()
