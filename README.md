@@ -1,75 +1,104 @@
 # Market Basket Analysis
 
-I used grocery purchase records from 2014 and 2015 to find out which products customers tend to buy together. I was particularly interested in whether the combinations found in 2014 would still be useful a year later.
+Whole milk and yogurt appeared together in 48 baskets in 2014 and 119 in 2015. Despite the increase, the two products were bought together less often than expected from their individual purchase rates in both years. Using 14,963 daily grocery baskets, I compared product popularity, basket composition and association rules to see which combinations persisted from one year to the next.
 
-## The interactive report
+![Interactive product-pair matrix and comparison of observed and expected purchases](docs/screenshots/desktop-matrix.jpg)
 
-![Current report showing the year-to-year comparison and searchable rule ledger](docs/report-desktop.jpg)
+[Basket composition](docs/screenshots/desktop-composition.jpg) | [Year-to-year check](docs/screenshots/desktop-year-check.jpg) | [Rule ledger](docs/screenshots/desktop-ledger.jpg)
 
-<details>
-<summary>Mobile report preview</summary>
+Mobile: [Pair explorer](docs/screenshots/mobile-matrix.jpg) | [Basket sizes](docs/screenshots/mobile-composition.jpg) | [Year check](docs/screenshots/mobile-year-check.jpg) | [Rule ledger](docs/screenshots/mobile-ledger.jpg)
 
-<img src="docs/report-mobile.jpg" alt="Mobile layout of the product-pair report" width="300">
+## The grocery records
 
-</details>
+The [source CSV](Market%20Basket%20Analysis%20-%20Groceries_dataset.csv) contains 38,765 item records from 3,898 members. Removing repeated member-date-product entries leaves 38,006 distinct item occurrences. Since there is no receipt identifier, a basket represents the distinct products recorded for a member on one date. The records do not establish how many units were bought or whether purchases on that date came from a single visit.
 
-The report opens directly in a browser without a server. It compares the 2014 and 2015 results, then lets you explore directional rules by product, period, lift, confidence and joint count.
-
-## Results
-
-| | 2014 | 2015 |
+| Measure | 2014 | 2015 |
 | --- | ---: | ---: |
 | Member-day baskets | 7,981 | 6,982 |
 | Distinct products | 167 | 164 |
 | Mean distinct products per basket | 2.26 | 2.86 |
-| Directional rules meeting the thresholds | 18 | 186 |
+| Baskets containing at least three products | 22.24% | 42.55% |
+| Directional rules meeting the annual thresholds | 18 | 186 |
 
-Whole milk appeared in 2,363 baskets across the two years, followed by other vegetables (1,827) and rolls/buns (1,646). Although there were fewer baskets in 2015, they contained more distinct products on average.
+![Basket-size distribution and product frequency across both years](docs/screenshots/desktop-composition.jpg)
 
-Curd and sausage appeared together in 39 baskets in 2015. Among baskets containing curd, 14.5% also contained sausage. That is about 1.40 times the overall purchase frequency of sausage. The joint count is small, so I would treat this as a combination to investigate rather than a recommendation to run a promotion.
+Two-product baskets were the most common in both years, although their share fell from 76.19% to 56.30%. The proportion containing at least three products nearly doubled. This matters when comparing association rules because larger baskets provide more opportunities for product pairs to occur.
 
-## Comparing the same pairs across years
+Whole milk appeared in 2,363 baskets across both years, followed by other vegetables (1,827) and rolls/buns (1,646). The share of baskets containing sausage increased from 2.3% to 10.4%, while bottled water remained near 6% in both years.
 
-The 18 directional rules from 2014 represent nine distinct product pairs. All nine occurred again in 2015, but none had a lift above 1 in either year. These were relatively common combinations, not positive associations. The distinction matters when deciding which products might be worth promoting together.
+## Comparing product pairs
 
-I built an offline report to compare these pairs across both years. It shows each unordered pair once in the chronological comparison and retains both directions in the rule ledger. You can search by product, change the year, filter by minimum lift and sort the results by joint count, confidence or lift.
+The matrix covers the ten most frequent products across both years, giving 45 distinct pairs. Each cell shows lift for the selected period. Selecting a cell or using the product selectors reveals the observed and expected counts, support, lift and confidence in both directions.
 
-The report also estimates 95% marginal intervals for the 2015 lift using 500 bootstrap samples of customers. Each resampled customer contributes all their recorded daily baskets. These intervals describe uncertainty in the later period, conditional on the pairs found in 2014. They are not confidence intervals for the difference between years.
+| Whole milk and yogurt | 2014 | 2015 |
+| --- | ---: | ---: |
+| Baskets containing whole milk | 1,002 | 1,361 |
+| Baskets containing yogurt | 621 | 664 |
+| Observed joint count | 48 | 119 |
+| Expected joint count under marginal independence | 78.0 | 129.4 |
+| Lift | 0.62 | 0.92 |
+| Confidence, milk to yogurt | 4.79% | 8.74% |
+| Confidence, yogurt to milk | 7.73% | 17.92% |
 
-## Data and calculations
+The increase in joint count reflects changes in the individual purchase rates as well as co-occurrence. Neither year's lift exceeds 1.
 
-The [source CSV](Market%20Basket%20Analysis%20-%20Groceries_dataset.csv) contains 38,765 item records from 3,898 members. After removing repeated member-date-product entries, there are 38,006 distinct item occurrences in 14,963 baskets.
+For products A and B, I calculate:
 
-There is no receipt identifier, so I treat purchases by the same member on the same day as one basket. A product is counted once per basket. The records do not establish the quantity purchased.
+- Support: joint count divided by the total number of baskets.
+- Confidence: joint count divided by the number of baskets containing A.
+- Expected joint count: count of A multiplied by count of B, divided by the total number of baskets.
+- Lift: observed joint count divided by expected joint count.
 
-For each product pair, I calculate:
+Lift is symmetric; confidence is directional. A lift above 1 means the pair occurs more often than expected under marginal independence. It does not establish that purchasing one product causes someone to purchase the other.
 
-- Support: the share of all baskets containing both products.
-- Confidence: the share of baskets containing the first product that also contain the second.
-- Lift: confidence divided by the overall frequency of the second product.
+## Which rules persist across years?
 
-Lift above 1 indicates a positive association. Lift is the same in either direction, but confidence can differ. I use minimum support of 0.5% for each year and 0.3% for the combined dataset, with minimum confidence of 1%. The 2014 rules are evaluated on 2015 data without selecting them again.
+![Discovery-year screening and customer-level bootstrap comparison](docs/screenshots/desktop-year-check.jpg)
 
-The analysis covers pairs, not larger itemsets. There are no prices, purchase times, quantities or promotion records, and the original provider and redistribution licence have not been established. The results cannot tell us how much revenue a joint promotion would generate.
+The annual rule ledger uses minimum support of 0.5% and minimum confidence of 1%. For the combined dataset, the support threshold is 0.3%.
 
-## Run locally
+I selected pairs using 2014 records and measured them again in 2015 without selecting new pairs in the later year. The screening controls examine five support thresholds and four lift filters, keeping minimum confidence at 1% in at least one direction.
 
-The analysis and report generator use the Python standard library.
+| 2014 selection | Distinct pairs | Observed in 2015 | 2015 lift above 1 |
+| --- | ---: | ---: | ---: |
+| Support ≥ 0.25%, all lifts | 67 | 67 | 13 |
+| Support ≥ 0.30%, all lifts | 40 | 40 | 8 |
+| Support ≥ 0.50%, all lifts | 9 | 9 | 0 |
+| Support ≥ 0.75%, all lifts | 2 | 2 | 0 |
+| Support ≥ 0.25%, lift > 1 | 2 | 2 | 1 |
+
+At the original 0.5% support threshold, all nine pairs occurred in both years but none had positive association in either year. Lowering support to 0.25% finds more pairs, including two with lift above 1 in 2014. Only one of those two retained lift above 1 in 2015.
+
+For the fixed nine-pair cohort, I also estimate marginal 95% intervals for 2015 lift using 500 customer-level bootstrap samples. Each resampled customer contributes all their recorded daily baskets. These intervals describe uncertainty in the later period conditional on the earlier selection. They are not intervals for changes in lift between years or simultaneous confidence intervals across pairs. The other screening scenarios are descriptive.
+
+## Exploring the directional rules
+
+![Searchable product-pair ledger showing the 2015 directional rules](docs/screenshots/desktop-ledger.jpg)
+
+The rule ledger lets you select the year, search for a product, filter by lift and sort by joint count, confidence or lift. It keeps both directions of a rule visible so the difference in confidence is not lost.
+
+Curd and sausage appeared together in 39 baskets in 2015. Among curd baskets, 14.5% also contained sausage; among sausage baskets, 5.39% contained curd. The lift is 1.40 in both directions. The joint count is small, and these records alone are not sufficient to justify a promotion.
+
+## Run the analysis
+
+The Python analysis and report generator use the standard library. Python 3.12 is used in the automated workflow.
 
 ```bash
-python -m unittest -v test_basket_analysis test_original_data test_basket_report
+python -m unittest -v test_basket_analysis test_original_data test_basket_report test_basket_workbench
 python run_basket_analysis.py
 python basket_report.py
 ```
 
-Open `results/report.html` in a browser. No server is required.
+Open `results/report.html` in a browser. The report runs offline and includes aggregate results only, without member identifiers or individual baskets.
 
 | Output | Contents |
 | --- | --- |
-| `rules_2014.csv`, `rules_2015.csv`, `rules_combined.csv` | Product-pair rules by period |
-| `holdout.csv` | 2014 rules measured again in 2015 |
-| `summary.json` | Dataset and purchasing statistics |
-| `report_metrics.json` | Aggregate rule and bootstrap results |
-| `report.html` | Interactive comparison and rule ledger |
+| `rules_2014.csv`, `rules_2015.csv`, `rules_combined.csv` | Directional product-pair rules |
+| `holdout.csv` | Fixed 2014 rules evaluated on 2015 baskets |
+| `summary.json` | Dataset and purchase statistics |
+| `report_metrics.json` | Pair matrix, basket composition, screening and bootstrap results |
+| `report.html` | Interactive report |
 
-The repository also contains the analysis scripts and exported tables. The Python pipeline checks the input file fingerprint and compares its rule calculations with an independent inverted-index implementation. See the [verification details](docs/verification.md) and [automated workflow](.github/workflows/basket-analysis.yml).
+The source file fingerprint is checked before analysis. The rule calculations are compared with an independent inverted-index implementation. See the [verification details](docs/verification.md) and [automated validation](https://github.com/LeonardLeo/E-Commerce-Market-Basket-Analysis/actions/runs/47957905187).
+
+The analysis covers product pairs rather than larger itemsets. Prices, quantities, transaction times and promotion records are not available, and the original source provider and redistribution licence have not been established.
